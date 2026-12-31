@@ -1,0 +1,5 @@
+[application]
+name = "stellar"
+
+[bundle]
+identifier = "com.stellar.dx"
