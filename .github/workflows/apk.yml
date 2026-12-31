@@ -1,0 +1,12 @@
+name: apk
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add aarch64-linux-android
+      - run: cargo install dioxus-cli --version 0.7.10 --locked
+      - run: ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME dx build --android --target aarch64-linux-android
+      - uses: actions/upload-artifact@v4
+        with: { name: stellar-apk, path: "target/dx/**/*.apk", if-no-files-found: error }
